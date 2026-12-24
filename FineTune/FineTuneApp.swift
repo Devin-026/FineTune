@@ -222,6 +222,9 @@ struct FineTuneApp: App {
         _shortcutsRegistry = State(initialValue: registry)
         _resolver = State(initialValue: resolver)
 
+        let dictation = WeTypeMuteController(engine: engine)
+        dictation.start()
+
         // Pass engine to AppDelegate
         _appDelegate.wrappedValue.audioEngine = engine
 
@@ -248,8 +251,9 @@ struct FineTuneApp: App {
             forName: NSApplication.willTerminateNotification,
             object: nil,
             queue: .main
-        ) { [settings, monitor, accessibilityService, hud, coordinator] _ in
+        ) { [settings, monitor, accessibilityService, hud, coordinator, dictation] _ in
             MainActor.assumeIsolated {
+                dictation.stop()
                 coordinator.stop()
                 monitor.stop()
                 accessibilityService.stop()

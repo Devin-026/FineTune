@@ -13,6 +13,7 @@ struct GeneralTab: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 generalSection
+                dictationSection
                 menuBarSection
                 dataSection
             }
@@ -84,6 +85,33 @@ struct GeneralTab: View {
                     .controlSize(.small)
                     .labelsHidden()
             }
+        }
+    }
+
+    private var dictationSection: some View {
+        SettingsSection(String(localized: "WeType Voice Input")) {
+            SettingsRow(
+                String(localized: "Mute during dictation"),
+                description: String(localized: "Mute the default output while WeType uses the microphone. Restore sound when it stops.")
+            ) {
+                Toggle("", isOn: $settings.appSettings.muteDuringWeType)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .labelsHidden()
+                    .accessibilityLabel(String(localized: "Mute during dictation"))
+            }
+            SettingsRowDivider()
+            SettingsRow(
+                String(localized: "External audio only"),
+                description: String(localized: "Limit muting to USB, Bluetooth and the headphone jack.")
+            ) {
+                Toggle("", isOn: $settings.appSettings.weTypeExternalOnly)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .labelsHidden()
+                    .accessibilityLabel(String(localized: "External audio only"))
+            }
+            .disabled(!settings.appSettings.muteDuringWeType)
         }
     }
 

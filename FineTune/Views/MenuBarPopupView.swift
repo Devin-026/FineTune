@@ -365,6 +365,22 @@ struct MenuBarPopupView: View {
 
                 Spacer()
 
+                Toggle(isOn: Binding(
+                    get: { audioEngine.settingsManager.appSettings.muteDuringWeType },
+                    set: { audioEngine.settingsManager.appSettings.muteDuringWeType = $0 }
+                )) {
+                    Text(audioEngine.dictationOutputUID == nil
+                         ? String(localized: "Dictation mute")
+                         : String(localized: "Muted for dictation"))
+                        .font(DesignTokens.Typography.caption)
+                        .lineLimit(1)
+                }
+                .toggleStyle(.switch)
+                .controlSize(.mini)
+                .help(String(localized: "Mute the default output while WeType uses the microphone. Restore sound when it stops."))
+
+                Spacer()
+
                 Button {
                     NSApplication.shared.terminate(nil)
                 } label: {

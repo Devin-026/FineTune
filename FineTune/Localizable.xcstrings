@@ -3091,6 +3091,83 @@
           }
         }
       }
+    },
+    "WeType Voice Input": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "微信输入法语音输入"
+          }
+        }
+      }
+    },
+    "Mute during dictation": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音输入时自动静音"
+          }
+        }
+      }
+    },
+    "Mute the default output while WeType uses the microphone. Restore sound when it stops.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "微信输入法使用麦克风时，将默认输出静音，结束后自动恢复。"
+          }
+        }
+      }
+    },
+    "External audio only": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限外接音频设备"
+          }
+        }
+      }
+    },
+    "Limit muting to USB, Bluetooth and the headphone jack.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅对 USB、蓝牙和耳机口输出生效。"
+          }
+        }
+      }
+    },
+    "Dictation mute": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听写静音"
+          }
+        }
+      }
+    },
+    "Muted for dictation": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听写中 · 已静音"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

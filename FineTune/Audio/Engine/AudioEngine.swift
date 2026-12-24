@@ -21,6 +21,21 @@ final class AudioEngine {
     let ddcController: DDCController
     #endif
 
+    // An in-memory gain overlay for outputs that cannot be muted in hardware.
+    // Never persist temporary silence as the user's preferred volume.
+    private(set) var dictationOutputUID: String?
+    private var dictationSoftwareUID: String?
+
+    func setDictationOutput(_ uid: String?, software: Bool) {
+        dictationOutputUID = uid
+        let next = software ? uid : nil
+        guard next != dictationSoftwareUID else { return }
+        dictationSoftwareUID = next
+        for tap in taps.values {
+            tap.volume = effectiveVolume(for: tap.app.id, deviceUIDs: tap.currentDeviceUIDs)
+        }
+    }
+
     private var taps: [pid_t: any ProcessTapControlling] = [:]
 
     /// Factory for creating tap controllers. Overridable for testing.
@@ -675,6 +690,7 @@ final class AudioEngine {
     /// device's software gain; multi-destination routing keeps `appGain` alone
     /// because per-device software gain has no unambiguous meaning across fan-out.
     private func effectiveVolume(for pid: pid_t, deviceUIDs: [String]? = nil) -> Float {
+        if let uid = dictationSoftwareUID, deviceUIDs == [uid] { return 0 }
         let appGain = volumeState.getVolume(for: pid) * volumeState.getBoost(for: pid).rawValue
 
         guard let resolvedUIDs = deviceUIDs, resolvedUIDs.count == 1,

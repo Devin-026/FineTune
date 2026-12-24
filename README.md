@@ -1,6 +1,7 @@
 > **Simplified Chinese community edition** maintained at [Devin-026/FineTune](https://github.com/Devin-026/FineTune), based on [Ronit Singh’s original project](https://github.com/ronitsingh10/FineTune). Original author credits, donation links and GPLv3 are preserved.
 > Chinese UI, English fallback, app language picker, and localized permission prompts are included. See [汉化版说明](guide/chinese-edition.md) for installation, validation and upstream syncing.
-> Builds are available as **FineTune-Chinese** artifacts in [Actions](https://github.com/Devin-026/FineTune/actions/workflows/ci.yml); these are community builds with an ad-hoc signature, without Apple notarization. Download future published versions from this fork’s [Releases](https://github.com/Devin-026/FineTune/releases).
+> [Download community release v1.0.1](https://github.com/Devin-026/FineTune/releases/tag/v1.0.1) · [微信输入法听写静音说明](guide/wetype-mute.md)
+> The new Dictation mute switch silences the default output while WeType uses the microphone and restores sound afterward. Community builds use ad hoc signing and have no Apple notarization.
 > The original installation instructions below describe the upstream release; Homebrew installs the original English version.
 
 <img src="assets/icon.png" width="170" height="170" alt="FineTune app icon" align="left"/>

@@ -33,6 +33,10 @@ nonisolated struct AppSettings: Codable, Equatable {
     // Input Device Lock
     var lockInputDevice: Bool = true          // Prevent auto-switching input device
 
+    // WeType voice input
+    var muteDuringWeType: Bool = true
+    var weTypeExternalOnly: Bool = true
+
     // Notifications
     var showDeviceDisconnectAlerts: Bool = true
 
@@ -69,6 +73,8 @@ nonisolated struct AppSettings: Codable, Equatable {
         menuBarIconStyle = try c.decodeIfPresent(MenuBarIconStyle.self, forKey: .menuBarIconStyle) ?? .default
         defaultNewAppVolume = try c.decodeIfPresent(Float.self, forKey: .defaultNewAppVolume) ?? 1.0
         lockInputDevice = try c.decodeIfPresent(Bool.self, forKey: .lockInputDevice) ?? true
+        muteDuringWeType = try c.decodeIfPresent(Bool.self, forKey: .muteDuringWeType) ?? true
+        weTypeExternalOnly = try c.decodeIfPresent(Bool.self, forKey: .weTypeExternalOnly) ?? true
         showDeviceDisconnectAlerts = try c.decodeIfPresent(Bool.self, forKey: .showDeviceDisconnectAlerts) ?? true
         loudnessCompensationEnabled = try c.decodeIfPresent(Bool.self, forKey: .loudnessCompensationEnabled) ?? false
         loudnessEqualizationEnabled = try c.decodeIfPresent(Bool.self, forKey: .loudnessEqualizationEnabled) ?? false
